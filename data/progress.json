@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-17T09:00:00.000Z",
+  "etapes": {
+    "1": { "statut": "en_cours", "pct": 0, "debut": "", "fin": "", "certificat": "", "notes": "Cours déjà commencé.", "jalon": false, "updatedAt": "2026-12-17T09:00:00.000Z" }
+  },
+  "sessions": [],
+  "verifications": {}
+}

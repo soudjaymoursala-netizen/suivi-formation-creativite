@@ -1,0 +1,125 @@
+{
+  "titre": "Parcours Créativité et résolution de problèmes",
+  "debut": "2027-01-04",
+  "semaines": 30,
+  "heuresParSemaine": 3.5,
+  "etapes": [
+    {
+      "id": "1",
+      "court": "Santander",
+      "titre": "Fondamentaux de la créativité",
+      "cours": "Santander Open Academy – Innovation and Creativity",
+      "liens": [
+        { "label": "Ouvrir le cours", "url": "https://lms.santanderopenacademy.com/courses/3433/modules" }
+      ],
+      "semDebut": 1, "semFin": 2,
+      "heures": 8, "rythme": "4 h/sem",
+      "preuve": "Certificat Santander Open Academy",
+      "jalon": "Certificat téléchargé et ajouté à LinkedIn. Tu as noté 3 techniques de créativité à réutiliser au travail.",
+      "note": "Déjà commencé."
+    },
+    {
+      "id": "2",
+      "court": "Polimi",
+      "titre": "Creative et design thinking",
+      "cours": "Politecnico di Milano (POK) – Creative and Design Thinking: process and tools for innovation",
+      "liens": [
+        { "label": "Catalogue POK Polimi", "url": "https://www.polimi.it/en/programmes/moocs-polimi-open-knowledge" }
+      ],
+      "semDebut": 3, "semFin": 7,
+      "heures": 18, "rythme": "3,5 h/sem",
+      "preuve": "Open Badge Polimi (à confirmer à l'inscription)",
+      "jalon": "Badge obtenu. Tu as fait un mini-atelier design thinking (empathie, idéation, prototype) sur un irritant de ton équipe.",
+      "note": "Cherche le titre du cours dans le catalogue POK."
+    },
+    {
+      "id": "3",
+      "court": "Causes racines",
+      "titre": "Méthodes structurées : causes racines et Lean",
+      "cours": "Lean Six Sigma White Belt (Six Sigma Online) + Root Cause Analysis (Coursera)",
+      "liens": [
+        { "label": "White Belt gratuit", "url": "https://www.sixsigmaonline.org/lean-six-sigma-white-belt-certification/" },
+        { "label": "Root Cause Analysis (Coursera)", "url": "https://www.coursera.org/learn/root-cause-analysis-principles-and-benefits" }
+      ],
+      "semDebut": 8, "semFin": 10,
+      "heures": 10, "rythme": "3,5 h/sem",
+      "preuve": "Certificat White Belt gratuit ; Coursera en mode auditeur",
+      "jalon": "White Belt obtenu. Tu as une fiche réflexe « 5 pourquoi + Ishikawa + 8D » prête pour ta prochaine déviation.",
+      "note": "Durée estimée."
+    },
+    {
+      "id": "4",
+      "court": "Systèmes",
+      "titre": "Pensée systémique",
+      "cours": "Open University (OpenLearn) – Mastering systems thinking in practice",
+      "liens": [
+        { "label": "Ouvrir le cours", "url": "https://www.open.edu/openlearn/science-maths-technology/mastering-systems-thinking-practice" }
+      ],
+      "semDebut": 11, "semFin": 18,
+      "heures": 24, "rythme": "3 h/sem",
+      "preuve": "Badge numérique OU + Statement of Participation (24 points CPD)",
+      "jalon": "Badge obtenu (quiz des semaines 4 et 8 réussis). Tu as cartographié un système de ton périmètre, par exemple le cycle de vie d'un système informatisé GxP."
+    },
+    {
+      "id": "5",
+      "court": "Aalto",
+      "titre": "Créativité radicale",
+      "cours": "Aalto University – Diving into Radical Creativity",
+      "liens": [
+        { "label": "Ouvrir le cours", "url": "https://divingintoradicalcreativity.aalto.fi/" }
+      ],
+      "semDebut": 19, "semFin": 24,
+      "heures": 24, "rythme": "4 h/sem",
+      "preuve": "Certificat Aalto gratuit + badges de chapitres (sans les ECTS)",
+      "jalon": "Certificat reçu avant le 19/07/2027 : 5 chapitres et au moins 3 sous-chapitres par chapitre.",
+      "note": "Inscription ouverte jusqu'au 30/06/2027, à terminer avant le 19/07/2027. Durée estimée."
+    },
+    {
+      "id": "6",
+      "court": "TRIZ (option)",
+      "optionnel": true,
+      "titre": "TRIZ, la créativité d'ingénieur",
+      "cours": "Imperial College London – Systematic Creative Thinking (Coursera)",
+      "liens": [
+        { "label": "Ouvrir le cours", "url": "https://www.coursera.org/learn/systematic-creative-thinking" }
+      ],
+      "semDebut": 19, "semFin": 24,
+      "heures": 12, "rythme": "si tu as +2 h/sem",
+      "preuve": "Gratuit en auditeur ; certificat payant (ou via les places Santander × Coursera)",
+      "jalon": "Tu as résolu une contradiction technique avec la matrice TRIZ.",
+      "note": "Facultatif, non compté dans le total. Durée estimée."
+    },
+    {
+      "id": "7",
+      "court": "Innovation",
+      "titre": "Faire vivre l'innovation en organisation",
+      "cours": "Open University (OpenLearn) – Making creativity and innovation happen",
+      "liens": [
+        { "label": "Ouvrir le cours", "url": "https://www.open.edu/openlearn/money-business/making-creativity-and-innovation-happen/" }
+      ],
+      "semDebut": 25, "semFin": 27,
+      "heures": 10, "rythme": "3,5 h/sem",
+      "preuve": "Statement of Participation gratuit",
+      "jalon": "Statement obtenu. Tu as une note d'une page « comment porter une idée d'amélioration dans mon service »."
+    },
+    {
+      "id": "8",
+      "court": "Projet réel",
+      "titre": "Projet de synthèse : un vrai problème, un A3",
+      "cours": "Projet personnel : un A3 ou un 8D sur un cas réel de ton métier (déviation, CAPA, écart de qualification)",
+      "liens": [],
+      "semDebut": 28, "semFin": 30,
+      "heures": 12, "rythme": "4 h/sem",
+      "preuve": "Ta preuve la plus forte en entretien",
+      "jalon": "A3 anonymisé terminé, présenté à ton manager et ajouté à ton portfolio. Pas de données client ni de lot."
+    }
+  ],
+  "verifications": [
+    { "id": "v1", "texte": "Santander : vérifier que le certificat se télécharge sans frais à la fin du cours." },
+    { "id": "v2", "texte": "POK Polimi : vérifier à l'inscription que l'Open Badge est prévu." },
+    { "id": "v3", "texte": "OpenLearn : télécharger badge et Statement depuis le profil (les e-mails de fin de cours peuvent ne pas arriver)." },
+    { "id": "v4", "texte": "Coursera : regarder l'éligibilité aux 100 000 places gratuites Santander × Coursera." },
+    { "id": "v5", "texte": "Aalto : s'inscrire avant le 30/06/2027." },
+    { "id": "v6", "texte": "Ajouter chaque certificat dans LinkedIn (Licences et certifications) avec le lien du badge." }
+  ]
+}

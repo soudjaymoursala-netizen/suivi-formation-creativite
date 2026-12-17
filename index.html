@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Suivi – Créativité et résolution de problèmes</title>
+<meta name="description" content="Suivi personnel de mon parcours de formation Créativité et résolution de problèmes.">
+<meta name="theme-color" content="#00a86b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Suivi formation">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="top"><div class="w">
+  <div><h1>Créativité &amp; résolution de problèmes</h1><small id="sousTitre">Mon suivi de formation</small></div>
+  <button class="sync" id="syncBtn" type="button" title="Synchronisation et réglages"><i></i><span id="syncTxt">Chargement…</span></button>
+</div></header>
+
+<div class="banner" id="banner" hidden><div class="w">
+  <span id="bannerTxt"></span>
+  <button class="btn sm" type="button" id="bannerBtn">Connecter GitHub</button>
+</div></div>
+
+<div class="hero"><div class="w">
+  <div class="kpis">
+    <div class="kpi"><b id="kPct">0 %</b><span>du parcours terminé</span><div class="bar"><div id="kPctBar"></div><em id="kPctExp" title="Où tu devrais être selon le planning"></em></div></div>
+    <div class="kpi"><b id="kH">0 h</b><span id="kHtxt">sur 106 h prévues</span><div class="bar"><div id="kHBar"></div></div></div>
+    <div class="kpi"><b id="kWeek">–</b><span id="kWeekTxt">semaine du planning</span></div>
+    <div class="kpi"><b id="kThis">0 h</b><span id="kThisTxt">cette semaine (objectif 3,5 h)</span><div class="bar"><div id="kThisBar"></div></div></div>
+  </div>
+  <div class="now" id="now"></div>
+  <div class="tl" id="tl"></div>
+</div></div>
+
+<section><div class="w grid2">
+  <div>
+    <h2>Ajouter une session d'étude</h2>
+    <form class="form" id="fSession">
+      <div><label for="sDate">Date</label><input type="date" id="sDate" required></div>
+      <div><label for="sDuree">Durée (heures)</label><input type="number" id="sDuree" min="0.25" max="12" step="0.25" value="1" required inputmode="decimal"></div>
+      <div class="full"><label for="sEtape">Étape</label><select id="sEtape"></select></div>
+      <div class="full"><label for="sNote">Ce que j'ai fait (facultatif)</label><input type="text" id="sNote" maxlength="200" placeholder="ex. module 2 terminé, quiz réussi"></div>
+      <div class="full"><button class="btn em" type="submit">Enregistrer la session</button></div>
+    </form>
+  </div>
+  <div>
+    <h2>Heures par semaine</h2>
+    <div class="chart" id="chart"></div>
+    <div style="height:26px"></div>
+    <ul class="hist" id="hist"></ul>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <h2>Les étapes du parcours</h2>
+  <p class="muted">Touche une étape pour ouvrir ses liens et mettre à jour ta progression. Tout est enregistré automatiquement.</p>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<section><div class="w">
+  <h2>Points à vérifier</h2>
+  <ul class="checks" id="checks"></ul>
+</div></section>
+
+<footer><div class="w">
+  Données enregistrées dans <a id="repoLink" href="#" target="_blank" rel="noopener">le dépôt GitHub</a> (fichier data/progress.json). Les liens des formations sont dans data/parcours.json.
+</div></footer>
+
+<dialog id="dlg"><form method="dialog" class="in" id="fCfg">
+  <h2 style="margin:0">Synchronisation GitHub</h2>
+  <p class="muted" style="margin:0">Ta progression est enregistrée dans ton dépôt GitHub. Pour pouvoir la modifier depuis cet appareil, colle un jeton d'accès personnel. Il reste uniquement dans ce navigateur, il n'est jamais envoyé ailleurs que vers GitHub.</p>
+  <ol>
+    <li>Ouvre <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">la création d'un jeton « fine-grained »</a>.</li>
+    <li>Nom : <i>suivi-formation</i>. Expiration : 1 an (ou plus).</li>
+    <li>Repository access : <b>Only select repositories</b> → ton dépôt de suivi.</li>
+    <li>Permissions → Repository → <b>Contents : Read and write</b>.</li>
+    <li>Génère le jeton, copie-le et colle-le ci-dessous. Refais l'étape 5 sur chaque appareil (PC, téléphone).</li>
+  </ol>
+  <div><label for="cToken">Jeton GitHub</label><input type="password" id="cToken" autocomplete="off" placeholder="github_pat_…"></div>
+  <div class="row2">
+    <div><label for="cOwner">Propriétaire</label><input type="text" id="cOwner" autocomplete="off"></div>
+    <div><label for="cRepo">Dépôt</label><input type="text" id="cRepo" autocomplete="off"></div>
+  </div>
+  <div class="msg" id="cMsg" hidden></div>
+  <div class="acts">
+    <button class="btn ghost sm" type="button" id="cExport">Exporter (JSON)</button>
+    <button class="btn ghost sm" type="button" id="cForget">Oublier le jeton</button>
+    <button class="btn ghost" value="cancel" formnovalidate>Fermer</button>
+    <button class="btn em" type="button" id="cSave">Tester et enregistrer</button>
+  </div>
+</form></dialog>
+
+<div class="toast" id="toast"></div>
+<script src="assets/app.js"></script>
+</body>
+</html>
