@@ -1,4 +1,4 @@
-# Suivi de formation – Créativité et résolution de problèmes
+# Déclic – suivi de formation Créativité et résolution de problèmes
 
 Petit outil web (GitHub Pages) pour suivre mon parcours de 30 semaines : liens des formations, jalons, sessions d'étude, avancement et certificats.
 

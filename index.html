@@ -3,100 +3,176 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Suivi – Créativité et résolution de problèmes</title>
-<meta name="description" content="Suivi personnel de mon parcours de formation Créativité et résolution de problèmes.">
-<meta name="theme-color" content="#00a86b">
+<title>Déclic – suivi de formation</title>
+<meta name="claude:search" content="Déclic est un outil personnel de suivi d'un parcours de formation en créativité et résolution de problèmes sur 30 semaines. On y suit l'avancement de chaque cours, on note ses sessions d'étude et on ouvre les liens des formations. Interface bleu cobalt avec une étincelle jaune, en mode clair ou sombre, synchronisée via GitHub.">
+<meta name="description" content="Déclic – mon suivi de formation Créativité et résolution de problèmes.">
+<meta name="theme-color" content="#3346ff">
+<script>{const t=localStorage.getItem('sf.theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Suivi formation">
+<meta name="apple-mobile-web-app-title" content="Déclic">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 
-<header class="top"><div class="w">
-  <div><h1>Créativité &amp; résolution de problèmes</h1><small id="sousTitre">Mon suivi de formation</small></div>
-  <button class="sync" id="syncBtn" type="button" title="Synchronisation et réglages"><i></i><span id="syncTxt">Chargement…</span></button>
-</div></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+  <symbol id="i-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z" fill="currentColor"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8z"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+</svg>
 
-<div class="banner" id="banner" hidden><div class="w">
-  <span id="bannerTxt"></span>
-  <button class="btn sm" type="button" id="bannerBtn">Connecter GitHub</button>
-</div></div>
-
-<div class="hero"><div class="w">
-  <div class="kpis">
-    <div class="kpi"><b id="kPct">0 %</b><span>du parcours terminé</span><div class="bar"><div id="kPctBar"></div><em id="kPctExp" title="Où tu devrais être selon le planning"></em></div></div>
-    <div class="kpi"><b id="kH">0 h</b><span id="kHtxt">sur 106 h prévues</span><div class="bar"><div id="kHBar"></div></div></div>
-    <div class="kpi"><b id="kWeek">–</b><span id="kWeekTxt">semaine du planning</span></div>
-    <div class="kpi"><b id="kThis">0 h</b><span id="kThisTxt">cette semaine (objectif 3,5 h)</span><div class="bar"><div id="kThisBar"></div></div></div>
+<header class="bar">
+  <a class="brand" href="./" aria-label="Déclic, accueil">
+    <img src="assets/icon.svg" alt="" width="34" height="34">
+    <span><b>Déclic</b><small>Créativité &amp; résolution de problèmes</small></span>
+  </a>
+  <div class="tools">
+    <button class="chip" id="syncBtn" type="button" title="Synchronisation GitHub"><i class="dot"></i><span id="syncTxt">Chargement…</span></button>
+    <button class="ibtn" id="themeBtn" type="button" title="Thème : automatique" aria-label="Changer de thème"><svg><use href="#i-auto"/></svg></button>
+    <button class="ibtn" id="cfgBtn" type="button" title="Réglages" aria-label="Réglages"><svg><use href="#i-gear"/></svg></button>
   </div>
-  <div class="now" id="now"></div>
+</header>
+
+<div class="notice" id="banner" hidden>
+  <svg><use href="#i-cloud"/></svg>
+  <span id="bannerTxt">Lecture seule sur cet appareil. Connecte GitHub pour enregistrer et synchroniser ta progression.</span>
+  <button class="btn sm light" type="button" id="bannerBtn">Connecter GitHub</button>
+</div>
+
+<main>
+<section class="hero">
+  <div class="hero-in">
+    <div class="ring-wrap">
+      <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="100" r="84" class="ring-bg"/>
+        <circle cx="100" cy="100" r="84" class="ring-exp" id="ringExp"/>
+        <circle cx="100" cy="100" r="84" class="ring-fg" id="ringFg"/>
+      </svg>
+      <div class="ring-txt"><b id="kPct">0 %</b><span>du parcours</span></div>
+    </div>
+    <div class="hero-txt">
+      <p class="eyebrow" id="heroWhen">Ton parcours</p>
+      <h1 id="heroTitle">Prêt pour le déclic.</h1>
+      <p class="lede" id="now"></p>
+      <div class="hero-acts">
+        <a class="btn spark" id="resumeBtn" href="#" target="_blank" rel="noopener"><svg><use href="#i-play"/></svg><span>Reprendre le cours</span></a>
+        <button class="btn glass" type="button" id="addBtn"><svg><use href="#i-plus"/></svg><span>Ajouter une session</span></button>
+      </div>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><svg><use href="#i-clock"/></svg><div><b id="kH">0 h</b><span id="kHtxt">sur 106 h</span></div><div class="mini"><div id="kHBar"></div></div></div>
+    <div class="stat"><svg><use href="#i-cal"/></svg><div><b id="kWeek">–</b><span id="kWeekTxt">semaine</span></div><div class="mini"><div id="kWeekBar"></div></div></div>
+    <div class="stat"><svg><use href="#i-flag"/></svg><div><b id="kThis">0 h</b><span id="kThisTxt">cette semaine</span></div><div class="mini"><div id="kThisBar"></div></div></div>
+    <div class="stat"><svg><use href="#i-award"/></svg><div><b id="kDone">0/7</b><span>étapes terminées</span></div><div class="mini"><div id="kDoneBar"></div></div></div>
+  </div>
+</section>
+
+<section class="road">
+  <div class="sec-hd"><h2>Feuille de route</h2><p class="muted">30 semaines, du 4 janvier au 1<sup>er</sup> août 2027</p></div>
+  <div class="phases" id="phases"></div>
   <div class="tl" id="tl"></div>
-</div></div>
+</section>
 
-<section><div class="w grid2">
-  <div>
-    <h2>Ajouter une session d'étude</h2>
-    <form class="form" id="fSession">
+<div class="layout">
+  <section class="col-main">
+    <div class="sec-hd"><h2>Étapes</h2><div class="filters" id="filters" role="tablist">
+      <button type="button" data-f="all" class="on">Toutes</button><button type="button" data-f="en_cours">En cours</button><button type="button" data-f="a_faire">À faire</button><button type="button" data-f="termine">Terminées</button>
+    </div></div>
+    <div class="steps" id="steps"></div>
+  </section>
+
+  <aside class="col-side">
+    <div class="card">
+      <div class="card-hd"><h3>Heures par semaine</h3><span class="muted" id="avgTxt"></span></div>
+      <div class="chart" id="chart"></div>
+    </div>
+    <div class="card">
+      <div class="card-hd"><h3>Sessions récentes</h3><button class="link" type="button" id="addBtn2">+ Ajouter</button></div>
+      <ul class="hist" id="hist"></ul>
+    </div>
+    <div class="card">
+      <div class="card-hd"><h3>À vérifier</h3><span class="muted" id="chkTxt"></span></div>
+      <ul class="checks" id="checks"></ul>
+    </div>
+  </aside>
+</div>
+</main>
+
+<footer class="foot">
+  <span>Déclic · progression enregistrée dans <a id="repoLink" href="#" target="_blank" rel="noopener">ton dépôt GitHub</a></span>
+  <span class="muted">Liens et étapes : data/parcours.json</span>
+</footer>
+
+<button class="fab" type="button" id="fab" aria-label="Ajouter une session"><svg><use href="#i-plus"/></svg></button>
+
+<dialog id="dlgSession" class="sheet">
+  <form id="fSession" method="dialog">
+    <div class="sheet-hd"><h2>Nouvelle session</h2><button class="ibtn" value="cancel" formnovalidate aria-label="Fermer"><svg><use href="#i-x"/></svg></button></div>
+    <label for="sEtape">Étape</label>
+    <select id="sEtape"></select>
+    <label>Durée</label>
+    <div class="presets" id="presets">
+      <button type="button" data-h="0.5">30 min</button><button type="button" data-h="1" class="on">1 h</button><button type="button" data-h="1.5">1 h 30</button><button type="button" data-h="2">2 h</button><button type="button" data-h="3">3 h</button>
+    </div>
+    <div class="row2">
+      <div><label for="sDuree">Heures</label><input type="number" id="sDuree" min="0.25" max="12" step="0.25" value="1" inputmode="decimal" required></div>
       <div><label for="sDate">Date</label><input type="date" id="sDate" required></div>
-      <div><label for="sDuree">Durée (heures)</label><input type="number" id="sDuree" min="0.25" max="12" step="0.25" value="1" required inputmode="decimal"></div>
-      <div class="full"><label for="sEtape">Étape</label><select id="sEtape"></select></div>
-      <div class="full"><label for="sNote">Ce que j'ai fait (facultatif)</label><input type="text" id="sNote" maxlength="200" placeholder="ex. module 2 terminé, quiz réussi"></div>
-      <div class="full"><button class="btn em" type="submit">Enregistrer la session</button></div>
-    </form>
-  </div>
-  <div>
-    <h2>Heures par semaine</h2>
-    <div class="chart" id="chart"></div>
-    <div style="height:26px"></div>
-    <ul class="hist" id="hist"></ul>
-  </div>
-</div></section>
+    </div>
+    <label for="sNote">Ce que j'ai fait <span class="muted">(facultatif)</span></label>
+    <input type="text" id="sNote" maxlength="200" placeholder="Module 2 terminé, quiz réussi…">
+    <label class="inline"><input type="checkbox" id="sPctOn"> Mettre à jour l'avancement du cours</label>
+    <div class="range" id="sPctWrap" hidden><input type="range" id="sPct" min="0" max="100" step="5" value="0" aria-label="Avancement"><output id="sPctOut">0 %</output></div>
+    <button class="btn primary wide" type="submit" id="sSubmit">Enregistrer la session</button>
+  </form>
+</dialog>
 
-<section><div class="w">
-  <h2>Les étapes du parcours</h2>
-  <p class="muted">Touche une étape pour ouvrir ses liens et mettre à jour ta progression. Tout est enregistré automatiquement.</p>
-  <div class="steps" id="steps"></div>
-</div></section>
+<dialog id="dlg" class="sheet">
+  <form method="dialog" id="fCfg">
+    <div class="sheet-hd"><h2>Synchronisation</h2><button class="ibtn" value="cancel" formnovalidate aria-label="Fermer"><svg><use href="#i-x"/></svg></button></div>
+    <p class="muted">Ta progression est enregistrée dans ton dépôt GitHub, donc identique sur tous tes appareils. Pour écrire depuis cet appareil, colle un jeton d'accès. Il reste dans ce navigateur et n'est envoyé qu'à GitHub.</p>
+    <ol class="howto">
+      <li>Ouvre <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">la création d'un jeton fine-grained</a>.</li>
+      <li>Nom : <i>declic</i>. Expiration : 1 an.</li>
+      <li>Repository access : <b>Only select repositories</b>, puis ton dépôt de suivi.</li>
+      <li>Permissions, Repository, <b>Contents : Read and write</b>.</li>
+      <li>Génère, copie, colle ici. À refaire une fois par appareil.</li>
+    </ol>
+    <label for="cToken">Jeton GitHub</label>
+    <input type="password" id="cToken" autocomplete="off" placeholder="github_pat_…">
+    <details class="adv"><summary>Dépôt</summary>
+      <div class="row2">
+        <div><label for="cOwner">Propriétaire</label><input type="text" id="cOwner" autocomplete="off"></div>
+        <div><label for="cRepo">Dépôt</label><input type="text" id="cRepo" autocomplete="off"></div>
+      </div>
+    </details>
+    <div class="msg" id="cMsg" hidden></div>
+    <button class="btn primary wide" type="button" id="cSave">Tester et enregistrer</button>
+    <div class="sheet-foot">
+      <button class="link" type="button" id="cExport"><svg><use href="#i-dl"/></svg> Exporter mes données</button>
+      <button class="link danger" type="button" id="cForget">Oublier le jeton</button>
+    </div>
+  </form>
+</dialog>
 
-<section><div class="w">
-  <h2>Points à vérifier</h2>
-  <ul class="checks" id="checks"></ul>
-</div></section>
-
-<footer><div class="w">
-  Données enregistrées dans <a id="repoLink" href="#" target="_blank" rel="noopener">le dépôt GitHub</a> (fichier data/progress.json). Les liens des formations sont dans data/parcours.json.
-</div></footer>
-
-<dialog id="dlg"><form method="dialog" class="in" id="fCfg">
-  <h2 style="margin:0">Synchronisation GitHub</h2>
-  <p class="muted" style="margin:0">Ta progression est enregistrée dans ton dépôt GitHub. Pour pouvoir la modifier depuis cet appareil, colle un jeton d'accès personnel. Il reste uniquement dans ce navigateur, il n'est jamais envoyé ailleurs que vers GitHub.</p>
-  <ol>
-    <li>Ouvre <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">la création d'un jeton « fine-grained »</a>.</li>
-    <li>Nom : <i>suivi-formation</i>. Expiration : 1 an (ou plus).</li>
-    <li>Repository access : <b>Only select repositories</b> → ton dépôt de suivi.</li>
-    <li>Permissions → Repository → <b>Contents : Read and write</b>.</li>
-    <li>Génère le jeton, copie-le et colle-le ci-dessous. Refais l'étape 5 sur chaque appareil (PC, téléphone).</li>
-  </ol>
-  <div><label for="cToken">Jeton GitHub</label><input type="password" id="cToken" autocomplete="off" placeholder="github_pat_…"></div>
-  <div class="row2">
-    <div><label for="cOwner">Propriétaire</label><input type="text" id="cOwner" autocomplete="off"></div>
-    <div><label for="cRepo">Dépôt</label><input type="text" id="cRepo" autocomplete="off"></div>
-  </div>
-  <div class="msg" id="cMsg" hidden></div>
-  <div class="acts">
-    <button class="btn ghost sm" type="button" id="cExport">Exporter (JSON)</button>
-    <button class="btn ghost sm" type="button" id="cForget">Oublier le jeton</button>
-    <button class="btn ghost" value="cancel" formnovalidate>Fermer</button>
-    <button class="btn em" type="button" id="cSave">Tester et enregistrer</button>
-  </div>
-</form></dialog>
-
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="assets/app.js"></script>
 </body>
 </html>
